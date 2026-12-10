@@ -89,6 +89,7 @@ Run it again any time to add another loop.
 | **[`dev-local-setup`](https://github.com/AI-Builder-Club/skills/blob/main/skills/dev-local-setup/SKILL.md)** | You need a one-command local dev stack (`scripts/dev-local.sh up`). |
 | **[`e2e-setup`](https://github.com/AI-Builder-Club/skills/blob/main/skills/e2e-setup/SKILL.md)** | The repo has no (or weak) e2e — add a real per-PR test gate. |
 | **[`crabbox-setup`](https://github.com/AI-Builder-Club/skills/blob/main/skills/crabbox-setup/SKILL.md)** | Loops ship code **in parallel** — give each agent its own isolated **cloud** stack (one laptop can't run N). The cloud counterpart to dev-local. |
+| **[`floo-box-setup`](https://github.com/AI-Builder-Club/skills/blob/main/skills/floo-box-setup/SKILL.md)** | Same per-agent isolation on **Floo** sandboxes — one sandbox per agent via the `floo-sandbox` SDK, files that need no machine, compute only while a command runs. The Floo counterpart to crabbox. |
 | **[`verifier-setup`](https://github.com/AI-Builder-Club/skills/blob/main/skills/verifier-setup/SKILL.md)** | Make a repo's work verifiable — scaffolds a repo-specific **`/verify`** skill (a fresh sub-agent drives the app, captures screenshot/video proof, opens the PR with it embedded). Ensures dev-local + the browser driver exist first. |
 
 **Loops** — the shared knowledge base
@@ -132,6 +133,8 @@ writes artifacts, and appends to `LOG.md`. For code changes it works in an isola
   setup. They use Codex for review if available, and degrade gracefully if not.
 - `crabbox-setup` (optional, for parallel cloud boxes) needs the `crabbox` CLI + a provider
   (Daytona: `daytona` CLI / `DAYTONA_API_KEY`).
+- `floo-box-setup` (optional, the Floo alternative for parallel boxes) needs Python 3.10+,
+  `pip install floo-sandbox`, and a Floo API key in `FLOO_API_KEY`.
 - `open-agent-teams` needs `tmux`, plus whichever CLI agents you delegate to on your PATH
   (claude, codex, grok, pi, opencode, …).
 - `karaoke-captions` (optional) needs macOS Apple Silicon, Python 3.10+, and FFmpeg with `libass`.
@@ -149,6 +152,7 @@ skills/                                a Claude Code plugin (also a marketplace)
     ├── dev-local-setup/              (harness)
     ├── e2e-setup/                    (harness)
     ├── crabbox-setup/                (harness) — isolated cloud box per agent
+    ├── floo-box-setup/               (harness) — isolated Floo sandbox per agent  (assets/floo_box.py · setup.sh)
     ├── verifier-setup/               (harness) — generates a repo's /verify skill  (assets/verify.template.md)
     ├── visual-flow-gif/              (visuals) — JSON spec → PNG + GIF  (scripts/ assets/ references/)
     ├── agent-context-audit/          (context) — audit CLAUDE.md/docs/skills/tools vs Claude 5 guidance
